@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contronym Clarity Master Pro (同形反义词双语大师 - 50词完全版)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .flip-card { perspective: 1000px; }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { backface-visibility: hidden; }
+        .flip-card-back { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+
+    <div class="max-w-3xl w-full mx-auto p-4 md:p-8 my-6 bg-white rounded-2xl shadow-sm border border-slate-100 flex-grow">
+        
+        <header class="text-center border-b border-slate-100 pb-6 mb-6">
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Contronym Clarity Master Pro</h1>
+            <h2 class="text-xl font-bold text-blue-600 tracking-wide mt-1">同形反义词双语高级大师 (50精通版)</h2>
+            <p class="text-slate-500 mt-2 text-xs md:text-sm">Master 50 Janus words that act as their own opposites. / 掌握50个意思完全相反的英语“双面词”。</p>
+            
+            <div class="flex justify-center space-x-2 mt-6 bg-slate-100 p-1 rounded-xl max-w-md mx-auto">
+                <button id="tab-intro" onclick="switchMode('intro')" class="w-1/3 py-2 text-xs font-semibold rounded-lg transition bg-white text-blue-600 shadow-sm">
+                    Introduction / 简介
+                </button>
+                <button id="tab-flashcards" onclick="switchMode('flashcards')" class="w-1/3 py-2 text-xs font-semibold rounded-lg transition text-slate-600 hover:text-slate-900">
+                    Study Deck / 单词卡
+                </button>
+                <button id="tab-quiz" onclick="switchMode('quiz')" class="w-1/3 py-2 text-xs font-semibold rounded-lg transition text-slate-600 hover:text-slate-900">
+                    Context Quiz / 测验
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div id="view-intro" class="block space-y-6 max-w-2xl mx-auto">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-6 rounded-2xl shadow-sm">
+                    <h2 class="text-xl font-bold mb-1">What is a Contronym? / 什么是同形反义词？</h2>
+                    <p class="text-blue-100 text-xs md:text-sm leading-relaxed mb-3">
+                        A contronym (also called a <em>Janus word</em> or autoantonym) is a single word that has two completely contradictory meanings. Named after Janus, the Roman god with two faces looking in opposite directions, these words are linguistic double-agents.
+                    </p>
+                    <p class="text-indigo-100 text-xs md:text-sm leading-relaxed border-t border-blue-500/40 pt-2 font-normal">
+                        <strong>同形反义词</strong>（Contronym，也称“双面词”或“自反义词”）是指<strong>同一个单词却拥有两个完全相反或矛盾的含义</strong>。它以罗马神话中拥有双面、同时注视相反方向的“两面神”雅努斯（Janus）命名，是英语中极具反差感和语境迷惑性的核心词汇。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="border border-slate-200 p-4 rounded-xl bg-slate-50">
+                        <h3 class="font-bold text-slate-900 text-xs flex items-center gap-2">
+                            <span class="text-blue-500">⏳</span> Historical Evolution / 历史演变
+                        </h3>
+                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                            Some contronyms happen when two ancient words with different spellings accidentally merge over centuries. Others happen when a single word expands to take on an ironic or highly specialized second meaning.
+                        </p>
+                        <p class="text-[11px] text-slate-400 mt-1.5 border-t border-slate-200 pt-1">
+                            有些双面词是因为历史上两个拼写不同的古英语单词在演变中凑巧合并了；而另一些则是由于同一个单词在特定专业领域演变出了反讽或高度专业化的对立含义。
+                        </p>
+                    </div>
+                    <div class="border border-slate-200 p-4 rounded-xl bg-slate-50">
+                        <h3 class="font-bold text-slate-900 text-xs flex items-center gap-2">
+                            <span class="text-indigo-500">⚖️</span> Professional Danger / 职场与学术隐患
+                        </h3>
+                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                            In professional settings, contracts, and legal briefs, using a contronym without protective surrounding modifiers can change liability completely. Clear writing relies on explicit prepositions and targeted synonyms.
+                        </p>
+                        <p class="text-[11px] text-slate-400 mt-1.5 border-t border-slate-200 pt-1">
+                            在专业职场、商业合同或法律文件中，如果直接使用双面词而缺乏上下文修饰，可能会彻底颠倒责任归属。高水平的英文写作必须依赖明确的介词搭配或替换词。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-slate-100 p-5 rounded-xl text-center">
+                    <p class="text-xs text-slate-400 font-mono">Ready to test your clarity across all 50 words? / 准备好挑战全部50个高难双面词了吗?</p>
+                    <div class="flex justify-center gap-4 mt-3">
+                        <button onclick="switchMode('flashcards')" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-bold hover:bg-blue-700 transition">Study Deck / 单词卡学习</button>
+                        <button onclick="switchMode('quiz')" class="px-4 py-2 bg-slate-800 text-white border border-slate-700 rounded-lg text-xs font-bold hover:bg-slate-700 transition">Take Quiz / 进入情境测验</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="category-filter-wrapper" class="hidden text-center mb-6 border-b border-slate-100 pb-4">
+                <label for="group-selector" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Select Word Category Group / 选择单词分类组</label>
+                <select id="group-selector" onchange="handleGroupChange(this.value)" class="mx-auto block w-full max-w-md rounded-lg border-slate-200 bg-white p-2 text-xs font-medium shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none border">
+                    <option value="all">Show All Categories / 所有分组 (50 Words)</option>
+                    <option value="1">Group 1: Legal & Professional Ambiguity / 法律与职场公文类 (10 Words)</option>
+                    <option value="2">Group 2: Actions & Physical Alterations / 动作与物理改变类 (10 Words)</option>
+                    <option value="3">Group 3: States, Movement & Descriptions / 状态、运动与描述类 (10 Words)</option>
+                    <option value="4">Group 4: Idioms, Slang & Everyday Paradoxes / 俚语与日常矛盾类 (10 Words)</option>
+                    <option value="5">Group 5: Phrasal & Compound Contronyms / 短语与复合词类 (10 Words)</option>
+                </select>
+            </div>
+
+            <div id="view-flashcards" class="hidden">
+                <div class="text-center mb-4">
+                    <span id="card-progress" class="text-xs font-bold uppercase tracking-wider text-slate-400">Card 1 of 50</span>
+                </div>
+                
+                <div id="card-element" class="flip-card w-full h-[23rem] cursor-pointer mx-auto max-w-xl" onclick="toggleCardFlip()">
+                    <div class="flip-card-inner w-full h-full relative">
+                        <div class="flip-card-front absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-2xl p-6 flex flex-col justify-between items-center text-center shadow-sm">
+                            <span id="card-group-tag" class="text-[10px] bg-blue-100 text-blue-800 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Group Label</span>
+                            <div class="my-auto">
+                                <h2 id="card-word" class="text-5xl font-black text-slate-900 tracking-wide">Word</h2>
+                                <p class="text-xs text-slate-400 italic mt-3">Click card to flip and reveal opposing definitions / 点击卡片翻面查看反义解释</p>
+                            </div>
+                            <div class="w-4 h-4 text-slate-300">&#128259;</div>
+                        </div>
+                        <div class="flip-card-back absolute inset-0 bg-slate-900 text-white border border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-md overflow-y-auto">
+                            <div>
+                                <h3 id="card-word-back" class="text-xl font-bold border-b border-slate-700 pb-1 mb-3 text-blue-400">Word</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                                        <span class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Meaning A / 含义 A</span>
+                                        <p id="card-def1" class="text-xs mt-0.5 font-bold text-slate-100"></p>
+                                        <p id="card-ex1" class="text-[11px] italic text-slate-400 mt-2 bg-slate-850 p-1 rounded border border-slate-750"></p>
+                                    </div>
+                                    <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                                        <span class="text-[10px] text-amber-400 font-bold uppercase tracking-wider">Meaning B (Opposite) / 含义 B (相反)</span>
+                                        <p id="card-def2" class="text-xs mt-0.5 font-bold text-slate-100"></p>
+                                        <p id="card-ex2" class="text-[11px] italic text-slate-400 mt-2 bg-slate-850 p-1 rounded border border-slate-750"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3 text-[11px] border-t border-slate-700 pt-2 text-slate-300">
+                                <strong class="text-blue-400">Clarity Strategy / 避坑策略:</strong> <span id="card-tip"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center items-center space-x-6 mt-6">
+                    <button onclick="prevCard()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition">
+                        &larr; Previous / 上一个
+                    </button>
+                    <button onclick="nextCard()" class="px-6 py-2 text-xs font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition shadow-sm">
+                        Next Card / 下一个 &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <div id="view-quiz" class="hidden">
+                <div class="max-w-xl mx-auto">
+                    <div class="flex justify-between items-center mb-4">
+                        <span id="quiz-progress" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Question 1 of 50</span>
+                        <span id="quiz-score" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded">Score: 0/0</span>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-4">
+                        <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-2">Identify the intended contextual meaning / 根据语境辨析正确含义:</span>
+                        <blockquote id="quiz-sentence" class="text-base font-serif italic text-slate-800 bg-white p-3 border-l-4 border-indigo-500 rounded-r shadow-sm">
+                            Sentence loader placeholder.
+                        </blockquote>
+                        
+                        <div id="quiz-translation-container" onclick="revealQuizTranslation()" class="text-xs text-slate-500 mt-2 font-sans bg-slate-100 p-2 rounded border border-dashed border-slate-300 italic cursor-pointer hover:bg-blue-50 hover:text-blue-600 hover:border-blue-300 transition text-center select-none">
+                            👁️ Click to show Chinese translation / 点击显示句子中文翻译
+                        </div>
+                    </div>
+
+                    <div id="quiz-options" class="space-y-2.5"></div>
+
+                    <div id="quiz-feedback" class="mt-5 p-4 rounded-xl hidden border">
+                        <div class="flex items-center space-x-2 mb-1">
+                            <span id="feedback-status-icon" class="text-lg"></span>
+                            <h4 id="feedback-title" class="font-bold text-xs md:text-sm"></h4>
+                        </div>
+                        <p id="feedback-text" class="text-xs text-slate-600 pl-7 leading-relaxed"></p>
+                        <button onclick="nextQuestion()" id="btn-next-question" class="mt-3 ml-7 px-4 py-1.5 bg-slate-800 text-white text-xs font-medium rounded hover:bg-slate-950 transition">
+                            Next Question / 下一题
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="text-center py-4 bg-slate-100 border-t border-slate-200 text-[10px] text-slate-400 w-full">
+        Created by Daniel Wang (dwang055@gmail.com) for Educational Use · © 2026 / 专为中高级英语学习者定制的同形反义词双语精通系统。
+    </footer>
+
+    <script>
+        // Comprehensive 50-word database organized into 5 groups with full English-Chinese definitions
+        const MasterDatabase = [
+            // GROUP 1: LEGAL & PROFESSIONAL AMBIGUITY / 法律与职场公文类
+            { 
+                id: 1, group: 1, groupName: "Group 1: Legal Ambiguity / 法律与职场公文类", word: "Sanction", 
+                definitions: ["Official permission or approval / 官方批准，正式许可", "To impose a punitive penalty / 实施制裁，进行惩罚"], 
+                quizSentence: "The court sanctioned the defendant for multiple structural discovery violations.", 
+                quizSentenceZh: "法院因被告多次严重违反证据开示程序，依法对其进行了制裁。",
+                correctIndex: 1, 
+                examples: ["The court gave its sanction to provide CLE credits. / 法院正式批准提供继续法律教育学分。", "The court sanctioned the defendant for structural discovery violations. / 法院因被告违反开示规定对其施加惩罚。"], 
+                tip: "Use give sanction 'to' for approval, and sanctions 'against' for penalties. / 表达批准时请明确使用 give sanction 'to'，而表达惩罚、制裁时使用 sanctions 'against'。" 
+            },
+            { 
+                id: 2, group: 1, groupName: "Group 1: Legal Ambiguity / 法律与职场公文类", word: "Oversight", 
+                definitions: ["Responsible administrative supervision / 负责的行政监督与管理", "An unintentional failure to notice a detail / 无意的疏忽、遗漏"], 
+                quizSentence: "The compliance officer claimed the missed transactional filing was an unintentional oversight.", 
+                quizSentenceZh: "合规官声称，这次漏掉的交易备案完全是一次无意的疏忽。",
+                correctIndex: 1, 
+                examples: ["She held complete structural oversight of the project execution. / 她对该项目的具体执行拥有全面的管理和监督权。", "The compliance officer claimed the missed filing was an oversight. / 合规官声称错失备案只是一次漏看。"], 
+                tip: "To prevent total confusion, swap oversight for 'supervision' or 'error/omission' when writing for non-lawyers. / 向非法律专业读者解释时，应尽量用 'supervision' 或 'error/omission' 替换该词以杜绝误解。" 
+            },
+            { 
+                id: 3, group: 1, groupName: "Group 1: Legal Ambiguity / 法律与职场公文类", word: "Continue", 
+                definitions: ["To maintain an uninterrupted action / 维持现状态不间断，继续", "To formally postpone a legal proceeding / 延期审理，推迟"], 
+                quizSentence: "The judge decided it was necessary to continue the evidentiary hearing until next term.", 
+                quizSentenceZh: "法官认为有必要将本次证据听证会延期到下个开庭期审理。",
+                correctIndex: 1, 
+                examples: ["The ongoing program will continue next semester. / 这个正在运行的项目下学期将继续开展。", "The judge decided it was necessary to continue the evidentiary hearing. / 法官决定有必要将证据听证会做延期处理。"], 
+                tip: "Clients often think 'continue a hearing' means doing it right now. Use 'postpone' or 'defer' to be safe. / 普通客户往往会将继续（continue）审理误认为立刻开庭。为了安全起见，请直接使用 'postpone' 或 'defer'。" 
+            },
+            { 
+                id: 4, group: 1, groupName: "Group 1: Legal Ambiguity / 法律与职场公文类", word: "Appropriate", 
+                definitions: ["To take exclusive unauthorized possession of an asset / 挪用，据为己有", "To formally allocate money to an entity for public use / 正式拨款，拨付"], 
+                quizSentence: "The state legislature voted to appropriate three million dollars for infrastructure maintenance.", 
+                quizSentenceZh: "州立法机构投票决定正式拨付300万美元用于基础设施的日常维护。",
+                correctIndex: 1, 
+                examples: ["The corrupt executive appropriated corporation trust funds for himself. / 贪腐的高管将公司的信托基金据为己有。", "The state legislature voted to appropriate funds for infrastructure. / 州立法机构投票决定为基础设施拨款。"], 
+                tip: "Context must show clearly whether assets are being wrongfully stolen or publicly funded. / 语境必须绝对明确地展示资产到底是被“非法据为己有”还是被官方“划拨公款”。" 
+            },
+            { 
+                id: 5, group: 1, groupName: "Group 1: Legal Ambiguity / 法律与职场公文类", word: "Resign", 
+                definitions: ["To voluntarily quit or step down from a position / 自愿辞职，解约", "To sign a contract or employment agreement again / 续签，重新签约"], 
+                quizSentence: "Because he enjoyed his role, he happily resigned his contract for an additional two years.", 
+                quizSentenceZh: "因为他很喜欢自己的这份工作，所以很高兴地将合同续签了两年。",
+                correctIndex: 1, 
+                examples: ["He resigned from his cabinet position effective immediately. / 他辞去了内阁职务，立即生效。", "He resigned his contract for an additional two years. / 他把合同又续签了两年。"], 
+                tip: "This homograph looks identical in print. Always write 'resigned from' (quit) vs 'renewed' (signed again). / 这个词在印刷中字面完全一样。请务必使用 'resigned from'（辞职）或直接用 'renewed' 代替续签。" 
+            },
+            { 
+                id: 6, group: 1, groupName: "Group 1: Legal Ambiguity / 法律与职场公文类", word: "Enjoin", 
+                definitions: ["To authoritatively command an action / 权威命令，责令执行", "To prohibit or restrain an action via an injunction / 禁止，下发禁令"], 
+                quizSentence: "The court issued a temporary order to enjoin the developer from clearing the wetlands.", 
+                quizSentenceZh: "法院下发了一项临时法令，强令禁止开发商清理该片受保护的湿地。",
+                correctIndex: 1, 
+                examples: ["The ethical code enjoins all members to practice honesty. / 道德准则强制命令所有会员践行诚信。", "The court issued an order to enjoin the developer from clearing wetlands. / 法院签发法令禁止开发商清理湿地。"], 
+                tip: "Enjoin is extremely risky. Use 'compel' for commands and 'prohibit' or 'bar' for bans. / Enjoin在法律文件中风险极高。表示命令时请用 'compel'，表示禁止时请直接用 'prohibit' 或 'bar'。" 
+            },
+            { 
+                id: 7, group: 1, groupName: "Group 1: Legal Ambiguity / 法律与职场公文类", word: "Table", 
+                definitions: ["To formally put forward a topic for immediate discussion / 提交议案，当堂提出讨论", "To shelve or suspend a topic indefinitely / 搁置议案，推迟讨论"], 
+                quizSentence: "We are out of time, so let's table the budgeting issue until next month's session.", 
+                quizSentenceZh: "我们的时间用完了，所以先把预算问题搁置起来，留到下个月的会议再议。",
+                correctIndex: 1, 
+                examples: ["The MP stood up to table a new regulatory bill before Parliament. / 议员站起来在议会中正式提交了一份新的监管法案。", "Let's table the budgeting issue until next month's session. / 让我们把预算问题搁置到下个月的会议上。"], 
+                tip: "This is split by geography: British English means 'discuss now', while American English means 'delay'. / 该词含义由地理决定：英式英语意为“立刻讨论”，而美式英语意为“延迟、搁置”。" 
+            },
+            { 
+                id: 8, group: 1, groupName: "Group 1: Legal Ambiguity / 法律与职场公文类", word: "Garnish", 
+                definitions: ["To decorate or add an aesthetic flourish / 装饰，美化（食物等）", "To legally seize wages to settle an outstanding debt / 依法扣押（薪资或财产）"], 
+                quizSentence: "The bank notified the worker that the state would garnish his weekly wages for back taxes.", 
+                quizSentenceZh: "银行正式通知该工人，州政府将因其偷税漏税而依法扣押其每周的部分薪水。",
+                correctIndex: 1, 
+                examples: ["The chef used fresh parsley to garnish the plate. / 主厨用新鲜芹菜叶来装饰盘子。", "The state will garnish his weekly wages for back taxes. / 政府将因其欠税而依法扣押他每周的薪水。"], 
+                tip: "Context separates culinary adjustments from collection actions. Use 'withhold' for financial safety. / 语境能轻松分离烹饪和财务扣押，但用 'withhold' 或 'seize' 能让财务表达更精准安全。" 
+            },
+            { 
+                id: 9, group: 1, groupName: "Group 1: Legal Ambiguity / 法律与职场公文类", word: "Consult", 
+                definitions: ["To seek out or receive advice from an expert source / 咨询，请教（他人）", "To provide expert counsel or advice to an entity / 提供咨询，担任顾问"], 
+                quizSentence: "Our agency was hired to consult for the firm on foreign policy measures.", 
+                quizSentenceZh: "我们的机构被正式雇佣，为该公司的外交政策应对措施提供咨询专家意见。",
+                correctIndex: 1, 
+                examples: ["You should consult a physician if symptoms continue. / 如果症状持续，你应该向医生请教咨询。", "Our agency was hired to consult for the firm on foreign policy measures. / 我们的机构受雇为该公司提供政策顾问服务。"], 
+                tip: "Clarify the direction of information flow: consult 'with' vs. acting 'as a consultant for'. / 请通过介词厘清信息流向：consult 'with' 表示听取意见，而 acting 'as a consultant for' 表示输出意见。" 
+            },
+            { 
+                id: 10, group: 1, groupName: "Group 1: Legal Ambiguity / 法律与职场公文类", word: "Execute", 
+                definitions: ["To perform, validate, or bring a contract into legal effect / 签署并使（合同）生效", "To terminate, put to death, or void an entity / 处决，使灭失，强行终止"], 
+                quizSentence: "Both parties met in the corporate boardroom to execute the final merger agreement.", 
+                quizSentenceZh: "双方在公司董事会会议室会面，正式签署了最终的合并协议使之生效。",
+                correctIndex: 0, 
+                examples: ["Both parties met to execute the final merger agreement. / 双方会面以签署并使最终的合并协议生效。", "The system was designed to execute processes that breached security parameters. / 该系统旨在强制终止违反安全参数的进程。"], 
+                tip: "In business law, 'executing' a contract means bringing it to life, not killing it. / 在商法中，“执行（executing）合同”意味着赋予其法律生命，而不是销毁它。" 
+            },
+
+            // GROUP 2: ACTIONS & PHYSICAL ALTERATIONS / 动作与物理改变类
+            { 
+                id: 11, group: 2, groupName: "Group 2: Actions & Alterations / 动作与物理改变类", word: "Dust", 
+                definitions: ["To apply or scatter fine particles onto a surface / 撒粉，喷洒微粒", "To clean away fine particles from a surface / 除尘，掸去灰尘"], 
+                quizSentence: "The specialized agricultural plane spent the morning dusting the crops.", 
+                quizSentenceZh: "那架专门的农业飞机整个上午都在给农作物喷洒农药粉末。",
+                correctIndex: 0, 
+                examples: ["The specialized plane spent the morning dusting the crops. / 农用飞机上午给庄稼喷洒了药粉。", "She needed to dust the living room shelves to clear the soot. / 她需要擦拭客厅的架子以清除烟尘。"], 
+                tip: "Clarify whether you are cleaning up or spreading materials (like crop-dusting). / 明确区分你是在做大扫除（清理掉灰尘）还是在散布物质（如撒农药或采集指纹）。" 
+            },
+            { 
+                id: 12, group: 2, groupName: "Group 2: Actions & Alterations / 动作与物理改变类", word: "Trim", 
+                definitions: ["To add decorative borders or ribbons to something / 装饰，修饰点缀", "To clip away or prune elements from an edge / 修剪，剪掉多余部分"], 
+                quizSentence: "The arborist needs to trim the dead branches away from the active power lines.", 
+                quizSentenceZh: "树艺师需要剪掉靠近高压输电线缆上的干枯树枝。",
+                correctIndex: 1, 
+                examples: ["They love to trim the holiday tree with tinsel. / 他们喜欢用闪光丝带装饰节日树。", "The arborist needs to trim the dead branches away. / 树艺师需要将枯枝修剪掉。"], 
+                tip: "Indicate whether elements are being clipped away (subtraction) or decorated (addition). / 确保说明动作是指修剪掉（减少）还是装饰点缀（增加）。" 
+            },
+            { 
+                id: 13, group: 2, groupName: "Group 2: Actions & Alterations / 动作与物理改变类", word: "Cleave", 
+                definitions: ["To adhere firmly, cling, or stay loyal to an idea / 紧贴，坚守不离", "To forcefully split, slice, or divide something apart / 劈开，斩断"], 
+                quizSentence: "The woodcutter used a wedge to cleave the massive oak log into firewood chunks.", 
+                quizSentenceZh: "樵夫用金属楔子将巨大的橡木原木劈成几块木柴。",
+                correctIndex: 1, 
+                examples: ["In challenging times, they chose to cleave to their core values. / 在艰难时期，他们选择坚守核心价值观。", "The woodcutter used a wedge to cleave the massive oak log. / 樵夫用楔子把巨大的橡木桩劈开了。"], 
+                tip: "Use 'cleave to' for attachment, and 'cleave apart' or 'sever' for separation. / 经典的词源融合词。表达不离不弃用 'cleave to'，表达劈开用 'cleave apart' 或直接用 'sever'。" 
+            },
+            { 
+                id: 14, group: 2, groupName: "Group 2: Actions & Alterations / 动作与物理改变类", word: "Clip", 
+                definitions: ["To bind or fasten separate items together with a bracket / 用夹子夹住，固定", "To snip off or detach an individual piece from a whole / 剪掉，裁剪下来"], 
+                quizSentence: "Please clip these two pages of the exhibit together before filing.", 
+                quizSentenceZh: "在正式归档之前，请用回形针把证据文件的这两页夹在一起。",
+                correctIndex: 0, 
+                examples: ["Please clip these two pages together before filing. / 归档前请把这两页纸夹在一起。", "He decided to clip the coupon out of the local paper. / 他决定从当地报纸上剪下这张优惠券。"], 
+                tip: "Make sure surrounding verbs clarify whether items are coming together or splitting. / 务必让句中的动作明确物品是在“合拢夹紧”还是在“被裁剪分离”。" 
+            },
+            { 
+                id: 15, group: 2, groupName: "Group 2: Actions & Alterations / 动作与物理改变类", word: "Buckle", 
+                definitions: ["To fasten securely with a strap or interlocking device / 扣紧，用扣子系牢", "To warp, collapse, or break under structural pressure / 压弯，变形垮塌"], 
+                quizSentence: "The support girders began to buckle under the intense heat of the industrial fire.", 
+                quizSentenceZh: "在工业大火的高温炙烤下，建筑物的钢结构支撑大梁开始发生弯曲垮塌。",
+                correctIndex: 1, 
+                examples: ["The pilot reminded everyone to buckle their belts. / 机长提醒每个人系好安全带。", "The support girders began to buckle under the intense heat. / 支撑钢梁在高温下发生弯曲变形。"], 
+                tip: "Is the subject connecting a safety harness or structural buckling? Keep descriptions clear. / 确认主语是在系紧安全扣还是在承受重压变形？必须给出具体的力学或物理场景。" 
+            },
+            { 
+                id: 16, group: 2, groupName: "Group 2: Actions & Alterations / 动作与物理改变类", word: "Ravel", 
+                definitions: ["To tangle or muddle fibers into a complicated knot / 使纠缠，使混乱", "To untangle or clarify individual threads / 解开缠绕，拆解梳理"], 
+                quizSentence: "The cat batted the yarn until it raveled into an impossible, messy ball.", 
+                quizSentenceZh: "猫咪一直用爪子拍打线团，直到把它缠绕成一个根本无法解开的乱球。",
+                correctIndex: 0, 
+                examples: ["The cat batted the yarn until it raveled into a messy ball. / 猫拍打着毛线，直到它缠成一个乱团。", "She patiently worked to ravel out the frayed threads. / 她耐心地把磨损挂丝的织锦旧线拆解梳理开来。"], 
+                tip: "Often confused with 'unravel'. Explicitly use 'ravel out' to indicate you are clarifying threads. / 该词极易与 unravel 混淆。如果指解开和梳理，最好明确写作 'ravel out'。" 
+            },
+            { 
+                id: 17, group: 2, groupName: "Group 2: Actions & Alterations / 动作与物理改变类", word: "Seed", 
+                definitions: ["To sow or plant seeds for growth / 播种，种下种子", "To remove the internal seeds from a fruit / 去籽，除去内部果核"], 
+                quizSentence: "The recipe warns that you must seed the habaneros to reduce the heat.", 
+                quizSentenceZh: "食谱特别警告说，你必须去掉哈瓦那辣椒的籽才能降低其辣度。",
+                correctIndex: 1, 
+                examples: ["The farmers worked to seed the fields before the rains. / 农民们赶在下雨前在田里播种。", "The recipe warns that you must seed the habaneros to reduce the heat. / 食谱提示必须剥除辣椒籽以减弱辣度。"], 
+                tip: "In culinary or agricultural text, always specify whether seeds are being added or extracted. / 在烹饪或农业工程文档中，必须指明种子是被“播撒”还是被“剥离”。" 
+            },
+            { 
+                id: 18, group: 2, groupName: "Group 2: Actions & Alterations / 动作与物理改变类", word: "Skin", 
+                definitions: ["To cover a framework with an outer protective layer / 铺设外皮，包上面层", "To strip or remove the outer layer from something / 剥皮，削去外皮"], 
+                quizSentence: "The technician had to skin the electrical wire to expose the copper core.", 
+                quizSentenceZh: "技术人员不得不剥开绝缘电线的外皮，以露出内部的铜金属核心。",
+                correctIndex: 1, 
+                examples: ["The construction crew will skin the building with glass panels. / 施工人员将用玻璃面板为建筑物铺设外墙面层。", "The technician had to skin the electrical wire. / 技术人员不得不剥掉电线的绝缘外皮。"], 
+                tip: "Indicate whether a protective skin is being applied (addition) or stripped away (subtraction). / 提示外层是被套上（增加保护层）还是被剥除（去除表皮）。" 
+            },
+            { 
+                id: 19, group: 2, groupName: "Group 2: Actions & Alterations / 动作与物理改变类", word: "Weather", 
+                definitions: ["To successfully endure or withstand a hardship / 经受住，平安度过", "To wear away or degrade from long exposure / 风化，因风吹雨打而变质"], 
+                quizSentence: "The old barn doors began to weather and decay after years of rain exposure.", 
+                quizSentenceZh: "经过多年的雨淋日晒，旧谷仓的木门开始风化并且腐烂了。",
+                correctIndex: 1, 
+                examples: ["The captain managed to weather the dangerous storm safely. / 船长设法带领大家平安度过了危险的风暴。", "The old barn doors began to weather and decay. / 旧谷仓的门开始风化侵蚀。"], 
+                tip: "Establish whether an object is surviving an impact intact or decaying because of it. / 必须写清物体是在大风大浪中“挺了过来”还是因为环境暴露正在“侵蚀降解”。" 
+            },
+            { 
+                id: 20, group: 2, groupName: "Group 2: Actions & Alterations / 动作与物理改变类", word: "Bolt", 
+                definitions: ["To lock or fasten rigidly in place with hardware / 用插销栓紧，锁死", "To dash away or break into a rapid run suddenly / 突然逃跑，狂奔逃窜"], 
+                quizSentence: "Startled by the loud backfire, the horse bolted out of the corral gates.", 
+                quizSentenceZh: "马被汽车猛烈的回火声惊吓到，突然疯狂地冲出了畜栏大门。",
+                correctIndex: 1, 
+                examples: ["Be sure to bolt the security gate securely tonight. / 今晚一定要把安全防护大门用插销锁紧。", "Startled by the loud backfire, the horse bolted out of the gates. / 受到引擎回火声的惊吓，马匹猛然窜出了大门。"], 
+                tip: "Differentiate between something locked statically and something moving at high speed. / 明确划分是静止地“用铁栓固定”还是动态地“惊慌逃窜”。" 
+            },
+
+            // GROUP 3: STATES, MOVEMENT & DESCRIPTIONS / 状态、运动与描述类
+            { 
+                id: 21, group: 3, groupName: "Group 3: States & Descriptions / 状态、运动与描述类", word: "Left", 
+                definitions: ["Having departed from a location / 已经离开（出发）", "Remaining behind in a location / 留下来，残存的"], 
+                quizSentence: "After the meeting dissolved, only three draft files were left on the table.", 
+                quizSentenceZh: "会议解散后，桌子上只留下了三份未签字的草案文件。",
+                correctIndex: 1, 
+                examples: ["The delegation left for the convention airport at noon. / 代表团已于中午出发前往会议机场。", "After the meeting dissolved, only three draft files were left on the table. / 会议结束后桌上只剩下三份文件。"], 
+                tip: "Distinguish carefully between active departure ('they left') and residual items ('what was left'). / 仔细区分主动的出发离去（they left）与静态的残存留下（what was left）。" 
+            },
+            { 
+                id: 22, group: 3, groupName: "Group 3: States & Descriptions / 状态、运动与描述类", word: "Fast", 
+                definitions: ["Moving or operating at extremely high speeds / 快速的，迅速的", "Fixed securely, unmoving, and firmly attached / 牢固的，紧紧不动的"], 
+                quizSentence: "The cruise ship was tied fast to the concrete pier to prevent drifting.", 
+                quizSentenceZh: "游轮被紧紧地系在混凝土码头上，以防止在大风中发生漂移。",
+                correctIndex: 1, 
+                examples: ["The courier delivered the response via a fast vehicle. / 快递员通过一辆快捷的车辆送达了回复。", "The cruise ship was tied fast to the concrete pier. / 游轮被牢牢系固在码头桩上。"], 
+                tip: "Most common in fixed idioms like 'held fast' or 'tied fast'. Ensure context implies stillness. / 常见于固定短语如 'held fast'。在此用法下，语境一定要体现出“纹丝不动”的静止感。" 
+            },
+            { 
+                id: 23, group: 3, groupName: "Group 3: States & Descriptions / 状态、运动与描述类", word: "Off", 
+                definitions: ["Activated, running, or sounding out a signal / 突然响起来，被触发激活", "Deactivated, turned down, or non-functional / 关闭，处于断开状态"], 
+                quizSentence: "The building safety alarm went off unexpectedly in the middle of the night.", 
+                quizSentenceZh: "大楼的安全火警警报在半夜三更出乎意料地突然响了起来。",
+                correctIndex: 0, 
+                examples: ["The building safety alarm went off unexpectedly in the night. / 大楼烟感警报在半夜突然大作。", "Please remember to switch the office lights off before leaving. / 请记得在离开前把办公室的灯关掉。"], 
+                tip: "An alarm 'going off' means it turned ON. Use 'triggered' or 'deactivated' to avoid chaos. / 警报 go off 实际上指警报“响起来（处于开启状态）”。工程或日常描述建议用 'triggered' 或 'deactivated' 避免混乱。" 
+            },
+            { 
+                id: 24, group: 3, groupName: "Group 3: States & Descriptions / 状态、运动与描述类", word: "Screen", 
+                definitions: ["To exhibit, display, or broadcast something to view / 放映，公开播放", "To hide, camouflage, or conceal something from view / 遮蔽，掩盖隐藏"], 
+                quizSentence: "The code requires trees to screen the industrial yard from residential visibility.", 
+                quizSentenceZh: "城市法规要求必须种植树木，以遮挡工业园区，使其不被居民区直接看到。",
+                correctIndex: 1, 
+                examples: ["The film festival plans to screen the documentary tonight. / 电影节计划今晚公开映演这部纪录片。", "The code requires trees to screen the industrial yard. / 法规要求种植植物来遮挡隐藏工业厂房。"], 
+                tip: "Are you publicly presenting information or hiding it? Use 'conceal' if your goal is privacy. / 动作究竟是“公开展示”还是“秘密隐藏”？若是为了隐私或掩盖，建议直接使用 'conceal'。" 
+            },
+            { 
+                id: 25, group: 3, groupName: "Group 3: States & Descriptions / 状态、运动与描述类", word: "Help", 
+                definitions: ["To assist or provide useful support / 帮助，协助促进", "To prevent, refrain from, or restrain an action / 抑制，克制（忍不住）"], 
+                quizSentence: "The material was so intriguing that I couldn't help but review it immediately.", 
+                quizSentenceZh: "这些核心资料太引人入胜了，以至于我简直忍不住立刻去仔细审阅它。",
+                correctIndex: 1, 
+                examples: ["I hope these educational guidelines help your research. / 我希望这些教学指南能对你的研究有所帮助。", "The material was so intriguing that I couldn't help but review it. / 材料太吸引人了，我情不自禁地看了起来。"], 
+                tip: "The preventative phrase ('cannot help but') is idiomatic. In formal law, use 'refrain from'. / 预防性用法（情不自禁、忍不住）属于惯用语。在严肃学术和公文中，请用 'refrain from' 或 'avoid'。" 
+            },
+            { 
+                id: 26, group: 3, groupName: "Group 3: States & Descriptions / 状态、运动与描述类", word: "Finished", 
+                definitions: ["Polished, perfected, or completed to high excellence / 完美打磨的，高精抛光的", "Doomed, ruined, or entirely depleted of options / 完蛋的，彻底毁灭的"], 
+                quizSentence: "After missing three major deadlines, the team's project proposal was finished.", 
+                quizSentenceZh: "在连续错过了三个核心截止日期后，该团队的整个项目提案彻底完蛋了。",
+                correctIndex: 1, 
+                examples: ["The hand-carved mahogany desk was beautifully finished. / 这张手工雕刻的红木书桌打磨得极为精美。", "After missing major deadlines, the project proposal was finished. / 错过最后期限后，项目提案彻底宣告流产完蛋。"], 
+                tip: "Ensure context shows whether 'finished' means a masterpiece has been completed or a tragic ruin. / 必须通过外部语境提示 finished 是指“大功告成的高质量杰作”还是指“走向毁灭完蛋”。" 
+            },
+            { 
+                id: 27, group: 3, groupName: "Group 3: States & Descriptions / 状态、运动与描述类", word: "Outstanding", 
+                definitions: ["Superb, excellent, distinguished, and superior / 杰出的，卓越拔尖的", "Unresolved, unpaid, or still owed / 未付的，未决未清的"], 
+                quizSentence: "Please settle the outstanding invoice balance within thirty business days.", 
+                quizSentenceZh: "请在三十个工作日之内完全结清尚未支付的账单发票余额。",
+                correctIndex: 1, 
+                examples: ["She received a commendation for her outstanding legal work. / 她因其卓越的法律工作表现而获得了官方表彰。", "Please settle the outstanding invoice balance within thirty days. / 请在30天内结清未付的账单余款。"], 
+                tip: "In finance or project management, explicitly say 'unpaid balance' to avoid ambiguity. / 在财会或项目管理中，请直白使用 'unpaid balance' 或 'unresolved tasks' 避免“杰出”和“欠钱”的歧义。" 
+            },
+            { 
+                id: 28, group: 3, groupName: "Group 3: States & Descriptions / 状态、运动与描述类", word: "Bound", 
+                definitions: ["Restricted in place, tied down, or unable to move / 被束缚的，动弹不得的", "Moving rapidly or destined toward a location / 正前往...的，开往"], 
+                quizSentence: "The cargo ship is outbound, completely bound for international waters.", 
+                quizSentenceZh: "这艘集装箱货轮已经离港，完全是开往国际公海海域的。",
+                correctIndex: 1, 
+                examples: ["The historical legal documents were tightly bound in leather covers. / 历史法律文献被紧紧地装订在皮革封面里。", "The cargo ship is outbound, completely bound for international waters. / 货轮正在出港，目的地是国际海域。"], 
+                tip: "Differentiate between physical restriction ('bound by rules') and directional trajectory ('bound for'). / 严格区分是被物理捆绑/合同约束（bound by rules）还是指航线目的地（bound for）。" 
+            },
+            { 
+                id: 29, group: 3, groupName: "Group 3: States & Descriptions / 状态、运动与描述类", word: "Rent", 
+                definitions: ["To make periodic payments to use someone else's asset / 租入，承租", "To lease out your own asset to receive payments / 租出，出租给他人"], 
+                quizSentence: "I plan to rent my investment property to a commercial tenant next month.", 
+                quizSentenceZh: "我计划下个月将我的这处 investment property 出租给一位商业租户。",
+                correctIndex: 1, 
+                examples: ["He had to rent a vehicle while his car was in the shop. / 他的汽车在修理厂，所以不得不租入了一辆车代步。", "I plan to rent my investment property to a commercial tenant. / 我打算把我的投资房出租给一个商家。"], 
+                tip: "Clarify the direction of the lease using clear terms like 'leased to' or 'rented from'. / 请使用最稳妥的词语方向来消除误解：'leased to'（租给他人）或 'rented from'（向人租入）。" 
+            },
+            { 
+                id: 30, group: 3, groupName: "Group 3: States & Descriptions / 状态、运动与描述类", word: "Custom", 
+                definitions: ["A standard traditional practice within a society / 传统风俗，惯例", "A specialized bespoke creation built to individual order / 特制的高级定制，独创"], 
+                quizSentence: "The luxury client ordered a custom vehicle built to his exact modifications.", 
+                quizSentenceZh: "这位豪车客户订购了一辆完全按照他个人改良规格制造的高级定制车辆。",
+                correctIndex: 1, 
+                examples: ["Local custom dictates that businesses close early on civic holidays. / 当地传统惯例规定，企业在公民假日期间应当提早关门。", "The luxury client ordered a custom vehicle built to his specifications. / 高端客户订购了一辆完全专属定制改装的汽车。"], 
+                tip: "Distinguish between widespread societal habits ('customary') and specialized item production ('custom-built'). / 区分大众社会的共有普遍行为（customary）与独立个体的稀有特制生产（custom-built）。" 
+            },
+
+            // GROUP 4: IDIOMS, SLANG & EVERYDAY PARADOXES / 俚语与日常矛盾类
+            {
+                id: 31, group: 4, groupName: "Group 4: Idioms & Slang / 俚语与日常矛盾类", word: "Apology",
+                definitions: ["An expression of regret for a fault or mistake / 表达歉意，认错", "A formal written defense or justification of a belief / 正式辩护，阐明辩解（如护教辞）"],
+                quizSentence: "The philosopher wrote a lengthy apology defending his controversial political theories.",
+                quizSentenceZh: "这位哲学家写了一篇冗长的辩护词（Apologia），为他饱受争议的政治理论进行正名辩护。",
+                correctIndex: 1,
+                examples: ["He offered a sincere apology for his mistake. / 他为自己的错误表达了真诚的歉意。", "The text was an apology for the classical school of thought. / 这篇文献是为古典思想流派进行的正式辩护。"],
+                tip: "In modern usage, 'apology' almost always means regret. Look for historical, theological, or philosophical contexts to detect the 'defense' meaning. / 现代日常绝大多数指认错。只有在古典、历史或哲学文献中，它才保留“严密防御、反驳性辩护”的意思。"
+            },
+            {
+                id: 32, group: 4, groupName: "Group 4: Idioms & Slang / 俚语与日常矛盾类", word: "Strike",
+                definitions: ["To hit, collide with, or make forceful contact / 击中，打击", "To miss the ball completely (in baseball metrics) / 未击中，落空（如棒球中的空棒或好球判定）"],
+                quizSentence: "The batter swung with all his might, but the umpire quickly called a strike.",
+                quizSentenceZh: "击球手使出全身力气挥棒，但由于完全没有碰到球，裁判立刻判定为好球（空棒）。",
+                correctIndex: 1,
+                examples: ["The lightning managed to strike the old tower. / 闪电击中了那座旧塔。", "The umpire called a strike after the magnificent pitch. / 裁判在一次精彩的投球后判定为一记好球。"],
+                tip: "In standard industrial contexts, it means contact. In baseball, a strike ironically records a failure of physical contact by the batter. / 棒球运动中该词含义反转：strike 标志着击球手没有捞着球、挥棒落空或错失好球。"
+            },
+            {
+                id: 33, group: 4, groupName: "Group 4: Idioms & Slang / 俚语与日常矛盾类", word: "Model",
+                definitions: ["A perfect example or replica worthy of copying / 完美的模范，供复制的样本", "A warning example showcasing exactly what to avoid / 警告的典型，反面教材"],
+                quizSentence: "The judge described the complex corporate scheme as a model of how regulatory systems fail.",
+                quizSentenceZh: "法官将这一复杂的企业合谋阴谋描述为制度和监管系统如何全面失效的反面教材。",
+                correctIndex: 1,
+                examples: ["She was a model citizen who volunteered every weekend. / 她是一位每周都做志愿者的模范公民。", "The collapsed building stands as a model of structural neglect. / 这座倒塌的建筑是结构疏忽、缺乏维护的一个反面典型。"],
+                tip: "A model can represent either the absolute gold standard to follow or a textbook warning of what never to repeat. / Model 既代表引以为傲的“正面劳模”，也可以用作讽刺性的“教科书级毒瘤反面教材”。"
+            },
+            {
+                id: 34, group: 4, groupName: "Group 4: Idioms & Slang / 俚语与日常矛盾类", word: "Sick",
+                definitions: ["Ill, physically unhealthy, or impaired / 生病的，不舒服的", "Extremely excellent, amazing, or cool (slang) / 极好的，酷毙了（流行俚语）"],
+                quizSentence: "Did you see his skateboard trick? That inverted flip move was absolutely sick!",
+                quizSentenceZh: "你看到他的滑板特技了吗？那个空中翻转动作简直太酷炫了！",
+                correctIndex: 1,
+                examples: ["He stayed home because he felt sick this morning. / 因为今天早上感觉生病不舒服，他留在了家里。", "The guitarist played a sick solo at the end of the concert. / 吉他手在音乐会结束时演奏了一段酷毙了的独奏。"],
+                tip: "Slang inverted flips word polarity. High enthusiasm, exclamation marks, and pop culture contexts indicate the 'amazing' definition. / 潮流俚语常把贬义词反转为最高赞赏。根据极具热情的语气和社交媒体语境可断定其指“炫酷”。"
+            },
+            {
+                id: 35, group: 4, groupName: "Group 4: Idioms & Slang / 俚语与日常矛盾类", word: "Go",
+                definitions: ["To proceed, move forward, or function properly / 运行，前进，正常进行", "To break down, fail, give out, or collapse / 坏掉，罢工，坏死"],
+                quizSentence: "After ten years of relentless industrial operation, the factory's main generator finally went.",
+                quizSentenceZh: "经过十年的超负荷工业运行，工厂的主发电机终于彻底罢工坏掉了。",
+                correctIndex: 1,
+                examples: ["The light turned green, signaling the cars to go. / 绿灯亮了，示意车辆前进。", "After working for days, my old computer's hard drive just went. / 连续工作几天后，我旧电脑的硬盘彻底罢工了。"],
+                tip: "When referring to machinery, electronic systems, or bodily organs, 'to go' commonly means to expire, crash, or fail. / 当主体是机器、电器设备、零件或身体器官（如眼睛、心脏）时，'go' 通常代表功能衰竭或报废。"
+            },
+            {
+                id: 36, group: 4, groupName: "Group 4: Idioms & Slang / 俚语与日常矛盾类", word: "Sanguine",
+                definitions: ["Cheerful, highly optimistic, and confident / 乐观的，充满希望的", "Bloodthirsty, murderous, or crimson colored (archaic) / 嗜血的，残暴凶残的（古英语/拉丁源）"],
+                quizSentence: "The ancient warlord was historically notorious for his cold and sanguine methods of conquest.",
+                quizSentenceZh: "在历史上，这位古代军阀因其在征服过程中冷酷、嗜血凶残的手段而臭名昭著。",
+                correctIndex: 1,
+                examples: ["Despite the financial crash, the tech CEO remained remarkably sanguine. / 尽管遭遇金融危机，这位科技CEO依然显得十分乐观。", "The battlefield ran crimson with the warlord's sanguine campaigns. / 战场因这位军阀残暴嗜血的战役而被血流成河染成深红。"],
+                tip: "Modern everyday texts use the 'optimistic' definition; medieval literature, history books, or gothic novels invoke the 'bloody/bloodthirsty' translation. / 现代商务英语中一律理解为“乐观”。在涉及古代战役、历史文学或医学体液学说时，它代表“多血质、冷酷残暴”。"
+            },
+            {
+                id: 37, group: 4, groupName: "Group 4: Idioms & Slang / 俚语与日常矛盾类", word: "Peer",
+                definitions: ["A person of equal rank, status, or societal standing / 同等地位的人，同辈阶层", "To look narrowly, intensely, or searchingly at something / 眯起眼睛仔细看，费力端详"],
+                quizSentence: "She had to peer through the thick autumn fog to catch a fleeting glimpse of the harbor lighthouse.",
+                quizSentenceZh: "她不得不眯起眼睛、费力地穿过浓密的秋雾，试图捕捉海港灯塔闪烁的一丝微光。",
+                correctIndex: 1,
+                examples: ["He was judged by a representative jury of his peers. / 他在法庭上接受了由其同辈社会阶层组成的陪审团的审判。", "She had to peer through the thick fog to read the sign. / 她不得不费力地穿过浓雾端详路标。"],
+                tip: "Syntactic structure tells the story: if it functions as a noun following a preposition, it means equal. If it acts as an active verb, it means searching visually. / 词性直接决定含义：作名词（尤其是 peers）代表同阶层的人；作动词后接 through/at 等介词时，代表“吃力地看”。"
+            },
+            {
+                id: 38, group: 4, groupName: "Group 4: Idioms & Slang / 俚语与日常矛盾类", word: "Disciplined",
+                definitions: ["Showing excellent self-control, behavior, or training / 训练有素的，高度自律的", "Subjected to punitive measures or penalized for rules violations / 受到惩罚的，遭受纪律处分的"],
+                quizSentence: "The rogue investment trader was heavily disciplined by the financial board for compliance fraud.",
+                quizSentenceZh: "那名违规投资交易员因涉及合规欺诈，受到了金融监管委员会的严厉纪律处分和罚款。",
+                correctIndex: 1,
+                examples: ["The martial arts academy expects its students to be highly disciplined. / 武术学院要求其学生做到高度自律、作风严谨。", "The employee was disciplined for unauthorized data usage. / 该员工因未经授权使用数据而受到纪律处分。"],
+                tip: "Is it a passive verb detailing a reprimand or an adjective praising order? Look for agents ('disciplined by the agency') to find the penalty. / 留意被动语态结构（如 was disciplined by...）。如果由官方机构施加动作，代表其遭受了惩罚或降职，而非赞美其自律。"
+            },
+            {
+                id: 39, group: 4, groupName: "Group 4: Idioms & Slang / 俚语与日常矛盾类", word: "Trip",
+                definitions: ["A smooth, successful journey or excursion / 旅程，顺利的出行", "To stumble, catch one's foot, or commit an physical/mental error / 绊倒，失足失误"],
+                quizSentence: "Watch your step on the unstable mountain scaffolding, or you might trip on the wires.",
+                quizSentenceZh: "在不稳固的高空脚手架上走动时要注意脚下，否则你可能会被电线绊倒。",
+                correctIndex: 1,
+                examples: ["They planned a week-long business trip to corporate headquarters. / 他们计划前往公司总部进行为期一周的商务旅行。", "The loose rug caused several people to trip in the dark hallway. / 松动的小地毯导致好几个人在漆黑的长廊里失足绊倒。"],
+                tip: "Surrounding spatial items like stairs, cables, or cracks tell you a physical stumble occurred. Corporate plans point to journeys. / 观察伴随的名词。如果有地毯、障碍物、台阶等，多指向物理上的“栽跟头”；若配合 go on 或 business，则是“旅行”。"
+            },
+            {
+                id: 40, group: 4, groupName: "Group 4: Idioms & Slang / 俚语与日常矛盾类", word: "Blunt",
+                definitions: ["Having a dull, rounded edge; not sharp / 钝的，不锋利的", "To speak sharply, aggressively direct, and completely unfiltered / 说话直言不讳的，生硬且锋利的"],
+                quizSentence: "The chief surgeon complained that the blunt scalpel blades made micro-incisions dangerous.",
+                quizSentenceZh: "首席外科医生抱怨说，这批变钝的手术刀刃使得进行微切口手术变得十分危险。",
+                correctIndex: 0,
+                examples: ["The pencil tip was blunt and needed to be sharpened immediately. / 铅笔尖变钝了，需要立刻用削笔刀削一下。", "His blunt evaluation of the screenplay completely shattered the writer's confidence. / 他对剧本直言不讳、毫不留情的评价彻底击碎了编剧的信心。"],
+                tip: "Physical tool assets exhibit physical bluntness (dullness). Conversational feedback or leadership assessments denote cutting, aggressive honesty. / 物理器械上指“不锋利”（钝）；应用于言语交际和人际沟通时，则反转指“言辞过于犀利直白、不给人留情面”。"
+            },
+
+            // GROUP 5: PHRASAL & COMPOUND CONTRONYMS / 短语与复合词类
+            {
+                id: 41, group: 5, groupName: "Group 5: Phrasal Contronyms / 短语与复合词类", word: "Hold up",
+                definitions: ["To support physical weight, sustain, or keep raised / 支撑，举起，使不倒", "To delay, obstruct, or logistically stall progress / 耽搁，阻碍阻断"],
+                quizSentence: "The multi-vehicle accident on the suspension bridge is going to hold up commuter transit.",
+                quizSentenceZh: "悬索桥上发生的连环追尾交通事故将阻碍通勤交通和列车长达数小时之久。",
+                correctIndex: 1,
+                examples: ["Steel columns were installed to hold up the massive concrete ceiling roof. / 安装钢柱是为了牢牢支撑起巨大的混凝土天花板顶棚。", "The administrative logjam will hold up the processing of visa credentials. / 行政上的僵局将耽搁签证凭证的审批进度。"],
+                tip: "Differentiate architectural loads (columns holding up weights) from logistical friction (accidents/bureaucracy holding up files). / 建筑承重场景下代表正面“稳固支撑”；供应链、物流、项目进程场景下代表反面“遭遇全面延误阻碍”。"
+            },
+            {
+                id: 42, group: 5, groupName: "Group 5: Phrasal Contronyms / 短语与复合词类", word: "Wind up",
+                definitions: ["To bring a meeting, business operation, or action to a final end / 结束，收尾，清算", "To tighten a mechanism spring to initialize or start it / 给...上发条，使其机械启动"],
+                quizSentence: "Let's wind up this executive financial session so everyone can review the final deliverables.",
+                quizSentenceZh: "让我们结束、收尾这次高级财务主管会议吧，以便大家能回去仔细审阅最终的交付成果。",
+                correctIndex: 0,
+                examples: ["Let's wind up this negotiation and summarize the action points. / 让我们结束这场漫长的谈判，开始总结行动要点。", "He used an brass antique key to wind up the clockwork toy. / 他用一把黄铜古董钥匙给那个发条玩具拧紧上发条。"],
+                tip: "When talking to assemblies or corporate liquidations, it means wrapping up and stopping. Mechanical parts indicate spring tightening to start motion. / 用于企业破产、会议解散时意为“清算并终止”；用于钟表、发条、机械玩具时意为“积蓄能量准备运转”。"
+            },
+            {
+                id: 43, group: 5, groupName: "Group 5: Phrasal Contronyms / 短语与复合词类", word: "Strike down",
+                definitions: ["To legally nullify, invalidate, or abolish an unconstitutional law / 正式废除，宣告（法律）无效", "To forcefully attack, suppress, or physically knock over opposition / 镇压，强力击倒，重创"],
+                quizSentence: "The appellate bench voted to strike down the controversial data-collection statute.",
+                quizSentenceZh: "上诉法院法官联席投票决定正式废除、宣告该项饱受争议的数据搜集法规违宪无效。",
+                correctIndex: 0,
+                examples: ["The judicial system voted to strike down the unfair taxation policy. / 司法系统投票宣布废除该项不公税收政策。", "The rampant viral infection threatened to strike down thousands of vulnerable residents. / 猖獗的病毒感染威胁要击倒数千名免疫力低下的居民。"],
+                tip: "In constitutional or administrative law proceedings, 'striking down' means killing a law via judicial review. Physical violence means wounding. / 法律文书中专指法院通过判决“撤销或废除法律”；医疗或战争语境下则指“击倒、重创（病患或敌人）”。"
+            },
+            {
+                id: 44, group: 5, groupName: "Group 5: Phrasal Contronyms / 短语与复合词类", word: "Throw out",
+                definitions: ["To discard, evict, or completely reject as worthless garbage / 丢弃，淘汰，驱逐", "To informally propose or offer an idea for collective consideration / 抛出，提出（想法、建议等）供参考"],
+                quizSentence: "During the preliminary creative session, the consultant decided to throw out an experimental strategy.",
+                quizSentenceZh: "在初步的创意会议期间，顾问决定抛出一个实验性策略供团队集体脑风暴探讨。",
+                correctIndex: 1,
+                examples: ["The cleaning staff had to throw out the contaminated laboratory samples. / 保洁人员不得不扔掉了那些被污染的实验样品。", "Let me throw out a random suggestion for the rebranding campaign. / 让我抛出一个关于品牌重塑活动的随机建议供大家参考。"],
+                tip: "The surrounding target noun controls the intent: throwing out 'trash' means destruction; throwing out an 'idea' means creative brainstorming. / 看其抛出的宾语：丢弃“过期废料、垃圾”属于彻底抛弃；抛出“想法、假设、提案”属于建设性地提议讨论。"
+            },
+            {
+                id: 45, group: 5, groupName: "Group 5: Phrasal Contronyms / 短语与复合词类", word: "Left off",
+                definitions: ["To resume or begin working again from the exact mark of a prior stoppage / 从中断点继续续接", "To omit, fail to record, or completely exclude from a tracking inventory / 遗漏，未包括在...之内"],
+                quizSentence: "Please open your instructional guides to section four, which is right where we left off last month.",
+                quizSentenceZh: "请将你们的教学指南翻到第四节，这正是我们上个月授课进度中断后今天需要续接的地方。",
+                correctIndex: 0,
+                examples: ["Let's resume our engineering process right where we left off yesterday. / 让我们从昨天进度中断的那个步骤继续开展工程。", "Her auditing signature was accidentally left off the final compliance manifest. / 她的审计签名不小心被从最终的合规清单中遗漏漏掉了。"],
+                tip: "'Left off' a manifest or list equals an omission. 'Left off' as a milestone coordinates where sequential continuity restarts. / 如果用于名单、图表，指“漏记排斥在外”；如果用于动作链、时间、课程或会议进度，代表“上一次停下的地方就是这一次的起点”。"
+            },
+            {
+                id: 46, group: 5, groupName: "Group 5: Phrasal Contronyms / 短语与复合词类", word: "Dust-off",
+                definitions: ["To rub, brush away, or clean a physical layer of dirt / 擦去灰尘，大扫除", "To retrieve, reactivate, or bring an old dormant asset back into service / 重新启用，让久违、封存的人或物重见天日"],
+                quizSentence: "With the regulatory audits approaching, the legal firm had to dust-off its old archival safety manuals.",
+                quizSentenceZh: "随着监管审计临近，律所不得不把老旧、压箱底的档案安全手册重新翻出来启用。",
+                correctIndex: 1,
+                examples: ["She had to dust-off the library furniture before the VIP collectors arrived. / 在贵宾收藏家到来之前，她必须把图书馆家具上的灰尘擦拭干净。", "The studio executives decided to dust-off a canceled script from the nineties. / 工作室高管决定重新启用一份源自九十年代、已被取消的剧本。"],
+                tip: "Look for references to time, vintage seasons, storage attics, or old workflows to flag the metaphorical 'reuse/reactivation' intent. / 如果句子带有怀旧气息，或者把封存多年的设备、图纸、概念再次拿出来，代表“重新重用、抖落尘埃”。"
+            },
+            {
+                id: 47, group: 5, groupName: "Group 5: Phrasal Contronyms / 短语与复合词类", word: "Out of",
+                definitions: ["Lacking, fully depleted, or missing stock of an item / 耗尽，缺乏，卖光了", "Originating from, motivated by, or driven because of / 产生于，出于...原因（动作动机）"],
+                quizSentence: "The good Samaritan offered roadside assistance to the stranded family completely out of empathy.",
+                quizSentenceZh: "这位好心人完全是出于同理心和善良，主动为受困路边的家庭提供道路救援。",
+                correctIndex: 1,
+                examples: ["The industrial depot was completely out of critical backup manufacturing parts. / 该工业仓库的关键备份制造零件已经完全告罄卖光了。", "She structured the charitable foundation out of a profound love for arts education. / 她组建这个慈善基金会，全然源于对艺术教育的深刻热爱。"],
+                tip: "When followed by an abstract emotional or philosophical value (pride, love, duty), it tracks motivation. Physical assets denote material exhaustion. / 极好辨析：out of 后接“爱、责任、义务、同情”等抽象词，代表“出于”；后接“食物、纸张、库存”等物资，代表“用光耗尽”。"
+            },
+            {
+                id: 48, group: 5, groupName: "Group 5: Phrasal Contronyms / 短语与复合词类", word: "Trim down",
+                definitions: ["To cut away excess, reduce budget assets, or shrink size / 削减，剪掉多余部分（做减法）", "To ornament, border decorate, or enhance appearance with trimmings / 装饰，装点修饰（做加法）"],
+                quizSentence: "The financial oversight committee ordered all sub-agencies to trim down their discretionary funding.",
+                quizSentenceZh: "财务监督委员会命令所有下属机构必须缩减、精简他们自由支配的预算开支。",
+                correctIndex: 0,
+                examples: ["The text editor had to trim down the length of the technical article. / 文本编辑不得不缩减这篇技术文章的篇幅长度。", "The tailor plans to trim down the historical military uniform with gold piping braids. / 裁缝计划用金色滚边缎带去装饰、点缀这套历史军装。"],
+                tip: "Budgets, physical measurements, or excessive text length track 'reduction'. Garments, tailoring fabrics, or architectural cornices imply adding borders. / 如果针对体重、预算、文字，代表精简削减；如果针对衣服面料、窗帘、剧院边缘，可能指添加花边做“装点”。"
+            },
+            {
+                id: 49, group: 5, groupName: "Group 5: Phrasal Contronyms / 短语与复合词类", word: "Pop",
+                definitions: ["To suddenly materialize, manifest, or appear visually out of nowhere / 突然蹦出来，瞬间显现", "To rupture, explode, shatter, or disintegrate into absolute non-existence / 爆裂，破灭，瞬间消失"],
+                quizSentence: "The dynamic promotional alert will pop onto the screen the exact millisecond the script loads.",
+                quizSentenceZh: "脚本加载完成的绝对毫秒内，那个动态的促销弹窗警报就会突然在屏幕上弹出来。",
+                correctIndex: 0,
+                examples: ["An ingenious workaround managed to pop into his thoughts during the focus group. / 在焦点小组讨论中，一个巧妙的替代方案突然蹦入了他的脑海。", "The child watched the fragile soap bubble pop against the grass blades. / 孩子眼睁睁看着那颗脆弱的肥皂泡在草尖上破裂湮灭。"],
+                tip: "Look at the associated helper particles: 'pop up' or 'pop into' implies creation/visibility. Merging with balloons, bubbles, tires, or stock illusions implies explosion/bursting. / 伴随 up 或 into 多指“突然冒出来”；伴随气球、肥皂泡、泡沫资产，则反转指“轰然破灭、炸裂”。"
+            },
+            {
+                id: 50, group: 5, groupName: "Group 5: Phrasal Contronyms / 短语与复合词类", word: "Scour",
+                definitions: ["To comb through, search intensely, or survey an entire geographical sector / 彻底搜寻，四处搜查寻觅", "To scrub a surface forcefully using hard abrasives to clean it / 费力擦洗，强力刷洗清洁面层"],
+                quizSentence: "The elite tactical rescue squad was deployed to scour the severe mountain terrain for survivors.",
+                quizSentenceZh: "精锐战术搜救小队被紧急部署，去彻底搜寻整个险恶的山区地形以寻找幸存者。",
+                correctIndex: 0,
+                examples: ["Detectives had to scour ancient city title registries to find the historic easement plot. / 侦探们不得不四处搜查翻阅古代城市地契登记册，以寻找到那块历史悠久的役权地段。", "She used an industrial wire mesh brush to scour the mineral scaling off the boiler pipes. / 她用工业钢丝网刷费力地刷洗掉锅炉管道上的矿物质结垢。"],
+                tip: "Searching for documents, fugitives, or clues maps location hunting (combing through). Attacking rust, pots, or scaling tracks friction cleaning (scrubbing hard). / 如果针对荒野、档案库、证据，指“全面搜寻”；如果针对污垢、铁锅、锈迹，指“用力死磕刷洗”。"
+            }
+        ];
+
+        // Global Subsystem State Engine
+        let CurrentViewPool = [...MasterDatabase];
+        let cardPointer = 0;
+        let quizPointer = 0;
+        let scoreCorrect = 0;
+        let scoreTotal = 0;
+        let activeFilterGroup = "all";
+
+        // Lifecycle Entry Hook
+        window.onload = function() {
+            rebuildViewPool("all");
+        };
+
+        // UI Core Screen Switcher Logic
+        function switchMode(targetMode) {
+            const tabs = { intro: 'tab-intro', cards: 'tab-flashcards', quiz: 'tab-quiz' };
+            const views = { intro: 'view-intro', cards: 'view-flashcards', quiz: 'view-quiz' };
+            const filterBar = document.getElementById('category-filter-wrapper');
+
+            // Reset Tab UI Elements to inactive states
+            Object.values(tabs).forEach(id => {
+                document.getElementById(id).className = "w-1/3 py-2 text-xs font-semibold rounded-lg transition text-slate-600 hover:text-slate-900";
+            });
+            // Hide all structural views
+            Object.values(views).forEach(id => {
+                document.getElementById(id).className = "hidden";
+            });
+
+            // Set active targets
+            if (targetMode === 'intro') {
+                document.getElementById(tabs.intro).className = "w-1/3 py-2 text-xs font-semibold rounded-lg transition bg-white text-blue-600 shadow-sm";
+                document.getElementById(views.intro).className = "block space-y-6 max-w-2xl mx-auto animate-fade-in";
+                filterBar.className = "hidden";
+            } else if (targetMode === 'flashcards') {
+                document.getElementById(tabs.cards).className = "w-1/3 py-2 text-xs font-semibold rounded-lg transition bg-white text-blue-600 shadow-sm";
+                document.getElementById(views.cards).className = "block animate-fade-in";
+                filterBar.className = "block text-center mb-6 border-b border-slate-100 pb-4";
+                document.getElementById('card-element').classList.remove('flipped');
+                loadCardFrame();
+            } else if (targetMode === 'quiz') {
+                document.getElementById(tabs.quiz).className = "w-1/3 py-2 text-xs font-semibold rounded-lg transition bg-white text-blue-600 shadow-sm";
+                document.getElementById(views.quiz).className = "block animate-fade-in";
+                filterBar.className = "block text-center mb-6 border-b border-slate-100 pb-4";
+                loadQuizFrame();
+            }
+        }
+
+        // Reactive Category Group Filtering Engine
+        function handleGroupChange(selectedValue) {
+            activeFilterGroup = selectedValue;
+            rebuildViewPool(selectedValue);
+        }
+
+        // Rebuild Database Filters
+        function rebuildViewPool(groupFilter) {
+            if (groupFilter === "all") {
+                CurrentViewPool = [...MasterDatabase];
+            } else {
+                const targetGroupNum = parseInt(groupFilter);
+                CurrentViewPool = MasterDatabase.filter(item => item.group === targetGroupNum);
+            }
+
+            cardPointer = 0;
+            quizPointer = 0;
+            
+            if (document.getElementById('view-flashcards').className.includes('block')) {
+                document.getElementById('card-element').classList.remove('flipped');
+                loadCardFrame();
+            } else if (document.getElementById('view-quiz').className.includes('block')) {
+                loadQuizFrame();
+            }
+        }
+
+        // ==========================================
+        // FLASHCARDS WORKSPACE
+        // ==========================================
+        function toggleCardFlip() {
+            document.getElementById('card-element').classList.toggle('flipped');
+        }
+
+        function loadCardFrame() {
+            if (CurrentViewPool.length === 0) return;
+            
+            const element = document.getElementById('card-element');
+            element.classList.remove('flipped');
+
+            setTimeout(() => {
+                const node = CurrentViewPool[cardPointer];
+                document.getElementById('card-progress').innerText = `Card ${cardPointer + 1} of ${CurrentViewPool.length} / 卡片 ${cardPointer + 1} 共 ${CurrentViewPool.length}`;
+                document.getElementById('card-group-tag').innerText = node.groupName;
+                document.getElementById('card-word').innerText = node.word;
+                document.getElementById('card-word-back').innerText = node.word;
+                document.getElementById('card-def1').innerText = node.definitions[0];
+                document.getElementById('card-def2').innerText = node.definitions[1];
+                document.getElementById('card-ex1').innerText = node.examples[0];
+                document.getElementById('card-ex2').innerText = node.examples[1];
+                document.getElementById('card-tip').innerText = node.tip;
+            }, 100);
+        }
+
+        function nextCard() {
+            if (CurrentViewPool.length === 0) return;
+            cardPointer = (cardPointer + 1) % CurrentViewPool.length;
+            loadCardFrame();
+        }
+
+        function prevCard() {
+            if (CurrentViewPool.length === 0) return;
+            cardPointer = (cardPointer - 1 + CurrentViewPool.length) % CurrentViewPool.length;
+            loadCardFrame();
+        }
+
+        // ==========================================
+        // CONTEXT QUIZ WORKSPACE
+        // ==========================================
+        function loadQuizFrame() {
+            document.getElementById('quiz-feedback').className = "mt-6 p-4 rounded-xl hidden border";
+            if (CurrentViewPool.length === 0) return;
+
+            const activeQuestion = CurrentViewPool[quizPointer];
+            document.getElementById('quiz-progress').innerText = `Question ${quizPointer + 1} of ${CurrentViewPool.length} / 题目 ${quizPointer + 1} 共 ${CurrentViewPool.length}`;
+            document.getElementById('quiz-sentence').innerText = `"${activeQuestion.quizSentence}"`;
+            
+            // Reset translation panel to default hidden mode
+            const container = document.getElementById('quiz-translation-container');
+            container.innerHTML = `👁️ Click to show Chinese translation / 点击显示句子中文翻译`;
+            container.className = "text-xs text-slate-500 mt-2 font-sans bg-slate-100 p-2 rounded border border-dashed border-slate-300 italic cursor-pointer hover:bg-blue-50 hover:text-blue-600 hover:border-blue-300 transition text-center select-none";
+
+            const choicesBox = document.getElementById('quiz-options');
+            choicesBox.innerHTML = '';
+
+            activeQuestion.definitions.forEach((definition, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 transition flex justify-between items-center text-xs font-semibold outline-none bg-white shadow-sm";
+                btn.innerHTML = `<span>${definition}</span><span class="w-4 h-4 border border-slate-300 rounded-full flex-shrink-0"></span>`;
+                btn.onclick = () => evaluateQuizSelection(index, btn);
+                choicesBox.appendChild(btn);
+            });
+        }
+
+        function revealQuizTranslation() {
+            if (CurrentViewPool.length === 0) return;
+            const activeQuestion = CurrentViewPool[quizPointer];
+            const container = document.getElementById('quiz-translation-container');
+            
+            container.innerHTML = `💡 <strong>翻译参考:</strong> ${activeQuestion.quizSentenceZh}`;
+            container.className = "text-xs text-slate-600 mt-2 font-sans bg-slate-50 p-2.5 rounded border border-slate-200 italic text-left select-text";
+        }
+
+        function evaluateQuizSelection(selectedIndex, clickedBtn) {
+            const activeQuestion = CurrentViewPool[quizPointer];
+            const optionsBlock = document.getElementById('quiz-options');
+            const buttons = optionsBlock.getElementsByTagName('button');
+
+            // Freeze choices
+            for (let b of buttons) {
+                b.disabled = true;
+                b.className = "w-full text-left p-3.5 rounded-xl border border-slate-100 bg-slate-50 text-slate-400 text-xs font-medium flex justify-between items-center cursor-default";
+                b.lastChild.className = "hidden";
+            }
+
+            const feedback = document.getElementById('quiz-feedback');
+            const icon = document.getElementById('feedback-status-icon');
+            const title = document.getElementById('feedback-title');
+            const text = document.getElementById('feedback-text');
+
+            scoreTotal++;
+
+            if (selectedIndex === activeQuestion.correctIndex) {
+                scoreCorrect++;
+                clickedBtn.className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold flex justify-between items-center";
+                clickedBtn.innerHTML += `<span class="text-emerald-600 font-bold">&#10004;</span>`;
+                
+                feedback.className = "mt-5 p-4 rounded-xl block border border-emerald-200 bg-emerald-50/40 text-slate-800";
+                icon.innerHTML = "&#127881;";
+                title.innerText = "Correct Analysis! / 回答正确！";
+                title.className = "font-bold text-xs md:text-sm text-emerald-800";
+            } else {
+                clickedBtn.className = "w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-xs font-bold flex justify-between items-center";
+                clickedBtn.innerHTML += `<span class="text-rose-600 font-bold">&#10008;</span>`;
+                
+                buttons[activeQuestion.correctIndex].className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold flex justify-between items-center";
+                
+                feedback.className = "mt-5 p-4 rounded-xl block border border-rose-200 bg-rose-50/40 text-slate-800";
+                icon.innerHTML = "&#128161;";
+                title.innerText = "Incorrect Interpretation / 辨析有误";
+                title.className = "font-bold text-xs md:text-sm text-rose-800";
+            }
+
+            text.innerHTML = `<strong>Strategic Directive / 核心策略:</strong> ${activeQuestion.tip}`;
+            document.getElementById('quiz-score').innerText = `Score: ${scoreCorrect}/${scoreTotal}`;
+            
+            // Automatically auto-reveal the sentence translation context once answered
+            revealQuizTranslation();
+        }
+
+        function nextQuestion() {
+            quizPointer = (quizPointer + 1) % CurrentViewPool.length;
+            
+            if (quizPointer === 0) {
+                alert(`Category pool run complete! You registered ${scoreCorrect} matches out of ${scoreTotal} attempts. / 本类别测验结束！您的正确率为: ${scoreCorrect}/${scoreTotal}。`);
+                scoreCorrect = 0;
+                scoreTotal = 0;
+                document.getElementById('quiz-score').innerText = `Score: 0/0`;
+            }
+            loadQuizFrame();
+        }
+    </script>
+</body>
+</html>
